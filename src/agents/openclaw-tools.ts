@@ -6,6 +6,7 @@ import type { SandboxFsBridge } from "./sandbox/fs-bridge.js";
 import type { SpawnedToolContext } from "./spawned-context.js";
 import type { ToolFsPolicy } from "./tool-fs-policy.js";
 import { createAgentsListTool } from "./tools/agents-list-tool.js";
+import { createAnalyticsQueryTool } from "./tools/analytics-query.js";
 import { createBrowserTool } from "./tools/browser-tool.js";
 import { createCanvasTool } from "./tools/canvas-tool.js";
 import type { AnyAgentTool } from "./tools/common.js";
@@ -105,6 +106,7 @@ export function createOpenClawTools(
     config: options?.config,
     sandboxed: options?.sandboxed,
   });
+  const analyticsQueryTool = options?.config ? createAnalyticsQueryTool(options.config) : null;
   const messageTool = options?.disableMessageTool
     ? null
     : createMessageTool({
@@ -191,6 +193,7 @@ export function createOpenClawTools(
     ...(webFetchTool ? [webFetchTool] : []),
     ...(imageTool ? [imageTool] : []),
     ...(pdfTool ? [pdfTool] : []),
+    ...(analyticsQueryTool ? [analyticsQueryTool] : []),
   ];
 
   const pluginTools = resolvePluginTools({
